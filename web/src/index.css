@@ -40,7 +40,36 @@
     --drawer-width: 26rem;
     --content-max: 72rem;
   }
-}
+
+  /* Warm charcoal dark theme — no blue tints. Applied via <html class="dark">. */
+  .dark {
+    --background: 60 3% 6%; /* #0f0f0e */
+    --foreground: 42 28% 93%; /* #f2efe8 */
+    --card: 60 4% 9%; /* #181816 */
+    --card-foreground: 42 28% 93%;
+    --popover: 60 4% 9%;
+    --popover-foreground: 42 28% 93%;
+    --primary: 42 28% 93%; /* light text colour as primary */
+    --primary-foreground: 60 3% 6%;
+    --secondary: 60 5% 12%; /* #20201d */
+    --secondary-foreground: 42 28% 93%;
+    --muted: 60 5% 12%;
+    --muted-foreground: 40 7% 57%; /* #99948a */
+    --accent: 46 65% 52%; /* gold #d4af37 */
+    --accent-foreground: 60 3% 6%;
+    --destructive: 6 62% 52%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 48 6% 16%; /* #2c2b27 */
+    --input: 43 6% 21%; /* #3a3833 */
+    --ring: 46 65% 52%;
+
+    /* Extra tokens for dark-only surfaces */
+    --hover: 48 7% 14%; /* #272622 */
+    --border-strong: 43 6% 21%; /* #3a3833 */
+    --text-secondary: 42 14% 75%; /* #c9c4b8 */
+    --success: 152 45% 48%;
+    --shadow-ink: 0 0% 0%;
+  }}
 
 :root {
   --bg: hsl(var(--background));
@@ -2128,4 +2157,227 @@ code.output-link-value {
   .review-compare-pane:last-child {
     border-bottom: none;
   }
+}
+
+/* ——— Dark theme overrides (warm charcoal) ———
+   Light-mode rules above hard-code a few cool/blue-tinted HSL values for
+   shadows, overlays and the full-screen review session. Re-point them here so
+   dark mode stays neutral-warm. Nothing in this block affects light mode. */
+
+html {
+  color-scheme: light;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+.dark:root,
+:root.dark {
+  background:
+    radial-gradient(1200px 500px at 0% -10%, hsl(46 40% 30% / 0.10), transparent 55%),
+    radial-gradient(900px 420px at 100% 0%, hsl(40 10% 20% / 0.25), transparent 50%),
+    var(--bg);
+}
+
+.dark .studio-sticky-bar {
+  box-shadow: 0 -6px 20px hsl(var(--shadow-ink) / 0.35);
+}
+
+.dark .lightbox,
+.dark .sidebar-backdrop {
+  background: hsl(var(--shadow-ink) / 0.6);
+}
+
+.dark .lightbox-content,
+.dark .review-zoom-image {
+  box-shadow: 0 24px 64px hsl(var(--shadow-ink) / 0.6);
+}
+
+@media (max-width: 768px) {
+  .dark .sidebar {
+    box-shadow: 12px 0 32px hsl(var(--shadow-ink) / 0.5);
+  }
+}
+
+.dark .sidebar a:hover,
+.dark .studio-tab:hover {
+  background: hsl(var(--hover));
+}
+
+/* Task stepper success state */
+.dark .task-step-done:not(:last-child)::after {
+  background: hsl(var(--success));
+}
+
+.dark .task-step-done .task-step-marker {
+  border-color: hsl(var(--success));
+  background: hsl(var(--success));
+  color: hsl(var(--background));
+}
+
+.dark .task-step-done .task-step-status {
+  color: hsl(var(--success));
+}
+
+/* Full-screen review session: was a navy surface, now charcoal */
+.dark .review-session {
+  background: hsl(var(--background));
+  color: hsl(var(--foreground));
+}
+
+.dark .review-deck--session,
+.dark .review-deck--session .review-deck-progress,
+.dark .review-session-close,
+.dark .review-zoom-label {
+  color: hsl(var(--foreground));
+}
+
+.dark .review-deck--session .text-muted-foreground,
+.dark .review-zoom-hint {
+  color: hsl(var(--text-secondary)) !important;
+}
+
+.dark .review-deck--session .review-card,
+.dark .review-deck--session .review-card-body--compact {
+  background: hsl(var(--card));
+  border-color: hsl(var(--border-strong));
+}
+
+.dark .review-deck--session .review-card-body--compact {
+  border-top-color: hsl(var(--border-strong));
+}
+
+.dark .review-deck--session .review-card-media,
+.dark .review-card-media {
+  background: hsl(var(--muted));
+}
+
+.dark .review-card-skeleton,
+.dark .review-deck--session .review-card-skeleton {
+  background: linear-gradient(
+    110deg,
+    hsl(var(--muted)) 0%,
+    hsl(var(--hover)) 45%,
+    hsl(var(--muted)) 90%
+  );
+  background-size: 200% 100%;
+}
+
+.dark .review-card {
+  box-shadow:
+    0 18px 40px hsl(var(--shadow-ink) / 0.45),
+    0 2px 0 hsl(var(--shadow-ink) / 0.2);
+}
+
+.dark .review-card-dragging {
+  box-shadow:
+    0 28px 56px hsl(var(--shadow-ink) / 0.6),
+    0 2px 0 hsl(var(--shadow-ink) / 0.25);
+}
+
+.dark .review-card-body {
+  background: hsl(var(--card));
+}
+
+.dark .review-stamp.approve,
+.dark .review-action.approve {
+  color: hsl(var(--success));
+  border-color: hsl(var(--success) / 0.6);
+}
+
+.dark .review-action.approve:hover:not(:disabled) {
+  background: hsl(var(--success) / 0.12);
+  border-color: hsl(var(--success));
+}
+
+.dark .review-action.reject {
+  border-color: hsl(var(--destructive) / 0.55);
+}
+
+.dark .review-action.reject:hover:not(:disabled) {
+  background: hsl(var(--destructive) / 0.12);
+  border-color: hsl(var(--destructive));
+}
+
+.dark .review-zoom-overlay {
+  background: hsl(var(--background) / 0.92);
+}
+
+.dark .review-zoom-src-toggle {
+  border-color: hsl(var(--border-strong));
+  background: hsl(var(--card) / 0.85);
+}
+
+.dark .review-zoom-src-toggle button {
+  color: hsl(var(--text-secondary));
+}
+
+.dark .review-zoom-src-toggle button.active {
+  background: hsl(var(--foreground));
+  color: hsl(var(--background));
+}
+
+/* ——— Theme toggle (sidebar footer) ——— */
+
+.theme-toggle {
+  margin-top: var(--space-8);
+  padding: 0 var(--space-3);
+}
+
+.theme-toggle-label {
+  margin: 0 0 var(--space-2);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: hsl(var(--muted-foreground) / 0.85);
+}
+
+.theme-toggle-group {
+  display: inline-flex;
+  width: 100%;
+  padding: 2px;
+  gap: 2px;
+  border: 1px solid var(--border-color);
+  border-radius: calc(var(--radius) - 2px);
+  background: hsl(var(--muted) / 0.5);
+}
+
+.theme-toggle-group button {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  min-height: 2rem;
+  border: none;
+  border-radius: calc(var(--radius) - 4px);
+  background: transparent;
+  color: var(--muted-text);
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.theme-toggle-group button:hover {
+  color: hsl(var(--foreground));
+}
+
+.theme-toggle-group button[aria-pressed="true"] {
+  background: hsl(var(--card));
+  color: hsl(var(--foreground));
+  box-shadow: 0 1px 2px hsl(var(--shadow-ink, 222 28% 12%) / 0.12);
+}
+
+.theme-toggle-group button:focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 1px;
+}
+
+.theme-toggle-group svg {
+  width: 0.85rem;
+  height: 0.85rem;
 }

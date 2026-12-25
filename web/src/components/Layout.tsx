@@ -4,6 +4,8 @@ import { Toaster } from "@/components/ui/toaster";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import JobPolling from "./JobPolling";
+import ThemeToggle from "./ThemeToggle";
+import { useTheme } from "../lib/theme";
 import { useActiveTaskCount } from "../stores/jobStore";
 import { usePendingReviewCount } from "../hooks/usePendingReviewCount";
 
@@ -53,6 +55,7 @@ function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
 
 export default function Layout() {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const { resolved: theme } = useTheme();
 
   useEffect(() => {
     if (!mobileOpen) return;
@@ -103,12 +106,14 @@ export default function Layout() {
           Products → Templates → Studio → Outputs
         </p>
         <SidebarNav onNavigate={() => setMobileOpen(false)} />
+        <ThemeToggle />
       </aside>
       <main className="main">
         <Outlet />
         <Toaster
           position="top-right"
           richColors
+          theme={theme}
           className="toaster-responsive"
           offset={16}
           mobileOffset={{ top: 64, bottom: 16 }}
