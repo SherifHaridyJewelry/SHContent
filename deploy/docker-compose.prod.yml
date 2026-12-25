@@ -46,11 +46,8 @@ services:
     labels:
       - traefik.enable=true
       - traefik.docker.network=root_default
-      - traefik.http.routers.shcontent-api.rule=Host(`workflow.srv1168072.hstgr.cloud`) && PathPrefix(`/api`)
-      - traefik.http.routers.shcontent-api.tls=true
-      - traefik.http.routers.shcontent-api.entrypoints=web,websecure
-      - traefik.http.routers.shcontent-api.tls.certresolver=mytlschallenge
-      - traefik.http.routers.shcontent-api.priority=10
+      # Routed only on the Cloudflare hostname (docker-compose.domains.yml), behind
+      # Cloudflare Access; the old srv1168072.hstgr.cloud hostname is retired.
       - traefik.http.services.shcontent-api.loadbalancer.server.port=8000
 
   web:
@@ -64,11 +61,6 @@ services:
     labels:
       - traefik.enable=true
       - traefik.docker.network=root_default
-      - traefik.http.routers.shcontent-web.rule=Host(`workflow.srv1168072.hstgr.cloud`)
-      - traefik.http.routers.shcontent-web.tls=true
-      - traefik.http.routers.shcontent-web.entrypoints=web,websecure
-      - traefik.http.routers.shcontent-web.tls.certresolver=mytlschallenge
-      - traefik.http.routers.shcontent-web.priority=1
       - traefik.http.services.shcontent-web.loadbalancer.server.port=80
 
 networks:
